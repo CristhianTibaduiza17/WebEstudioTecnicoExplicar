@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspectos Legales de la Unidad Productiva</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .chart-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .chart-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aspectos Legales de la Unidad Productiva</h1>
+        
+        <div class="charts-container">
+            <!-- Gráfico 1: Estructura Legal de la Unidad Productiva -->
+            <div class="chart-card">
+                <h2 class="chart-title">Estructura Legal de la Unidad Productiva</h2>
+                <div class="chart-container">
+                    <canvas id="legalStructureChart"></canvas>
+                </div>
+                <div class="legend" id="structureLegend"></div>
+            </div>
+            
+            <!-- Gráfico 2: Aspectos Legales Internacionales -->
+            <div class="chart-card">
+                <h2 class="chart-title">Aspectos Legales para Operación Internacional</h2>
+                <div class="chart-container">
+                    <canvas id="internationalLegalChart"></canvas>
+                </div>
+                <div class="legend" id="internationalLegend"></div>
+            </div>
+            
+            <!-- Gráfico 3: Normativas por Categoría -->
+            <div class="chart-card">
+                <h2 class="chart-title">Normativas que Rigen la Actividad Económica</h2>
+                <div class="chart-container">
+                    <canvas id="regulatoryChart"></canvas>
+                </div>
+                <div class="legend" id="regulatoryLegend"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Colores para los gráficos
+        const colorPalette = [
+            '#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', 
+            '#1abc9c', '#d35400', '#34495e', '#16a085', '#8e44ad'
+        ];
+
+        // Gráfico 1: Estructura Legal de la Unidad Productiva
+        const structureCtx = document.getElementById('legalStructureChart').getContext('2d');
+        const structureChart = new Chart(structureCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Persona Natural', 'Individual', 'Familiares', 'Urbano', 'Grupo Familiar', 'Marco Normativo Colombiano'],
+                datasets: [{
+                    data: [1, 1, 1, 1, 1, 1],
+                    backgroundColor: colorPalette.slice(0, 6),
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label;
+                            }
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+
+        // Crear leyenda personalizada para el gráfico 1
+        const structureLegend = document.getElementById('structureLegend');
+        structureChart.data.labels.forEach((label, index) => {
+            const legendItem = document.createElement('div');
+            legendItem.className = 'legend-item';
+            legendItem.innerHTML = `
+                <span class="legend-color" style="background-color: ${colorPalette[index]}"></span>
+                ${label}
+            `;
+            structureLegend.appendChild(legendItem);
+        });
+
+        // Gráfico 2: Aspectos Legales Internacionales
+        const internationalCtx = document.getElementById('internationalLegalChart').getContext('2d');
+        const internationalChart = new Chart(internationalCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Aspecto 1', 'Aspecto 2', 'Aspecto 3', 'Aspecto 4', 'Aspecto 5', 'Aspecto 6'],
+                datasets: [{
+                    label: 'Aspectos Legales Internacionales',
+                    data: [1, 1, 1, 1, 1, 1],
+                    backgroundColor: colorPalette.slice(0, 6),
+                    borderWidth: 1,
+                    borderColor: '#34495e'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const aspects = [
+                                    "Cumplir con las leyes fiscales y tributarias del país",
+                                    "Adaptarse a normas de protección de datos",
+                                    "Cumplir acuerdos de derechos de autor",
+                                    "Contratos en idioma y marco legal del país",
+                                    "Facturación electrónica internacional",
+                                    "Normas de comercio electrónico y publicidad digital"
+                                ];
+                                return aspects[tooltipItems[0].dataIndex];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        display: false,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Crear leyenda personalizada para el gráfico 2
+        const internationalLegend = document.getElementById('internationalLegend');
+        const internationalLabels = [
+            "Cumplir con las leyes fiscales y tributarias del país",
+            "Adaptarse a normas de protección de datos",
+            "Cumplir acuerdos de derechos de autor",
+            "Contratos en idioma y marco legal del país",
+            "Facturación electrónica internacional",
+            "Normas de comercio electrónico y publicidad digital"
+        ];
+        
+        internationalLabels.forEach((label, index) => {
+            const legendItem = document.createElement('div');
+            legendItem.className = 'legend-item';
+            legendItem.innerHTML = `
+                <span class="legend-color" style="background-color: ${colorPalette[index]}"></span>
+                ${label.substring(0, 30)}...
+            `;
+            legendItem.title = label; // Tooltip con texto completo
+            internationalLegend.appendChild(legendItem);
+        });
+
+        // Gráfico 3: Normativas por Categoría
+        const regulatoryCtx = document.getElementById('regulatoryChart').getContext('2d');
+        const regulatoryChart = new Chart(regulatoryCtx, {
+            type: 'pie',
+            data: {
+                labels: [
+                    'Código de Comercio', 
+                    'Ley 527 de 1999', 
+                    'Ley 1581 de 2012', 
+                    'Ley 23 de 1982', 
+                    'Estatuto Tributario',
+                    'Ley 2010 de 2019',
+                    'Ley 1562 de 2012',
+                    'Ley 1266 de 2008',
+                    'Ley 1341 de 2009',
+                    'Ley 1480 de 2011'
+                ],
+                datasets: [{
+                    data: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                    backgroundColor: colorPalette,
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            afterLabel: function(context) {
+                                const descriptions = [
+                                    "Constitución y funcionamiento de personas naturales y jurídicas",
+                                    "Comercio electrónico, firmas digitales y mensajes de datos",
+                                    "Protección de datos personales",
+                                    "Derechos de autor sobre diseños y contenidos digitales",
+                                    "Obligaciones tributarias, declaración de renta, IVA",
+                                    "Facturación electrónica para prestadores de servicios",
+                                    "Sistema de Gestión de Seguridad y Salud en el Trabajo",
+                                    "Manejo de información financiera y crediticia",
+                                    "Prestación de servicios a través de medios tecnológicos",
+                                    "Protección de derechos de los usuarios"
+                                ];
+                                return descriptions[context.dataIndex];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Crear leyenda personalizada para el gráfico 3
+        const regulatoryLegend = document.getElementById('regulatoryLegend');
+        regulatoryChart.data.labels.forEach((label, index) => {
+            const legendItem = document.createElement('div');
+            legendItem.className = 'legend-item';
+            legendItem.innerHTML = `
+                <span class="legend-color" style="background-color: ${colorPalette[index]}"></span>
+                ${label}
+            `;
+            regulatoryLegend.appendChild(legendItem);
+        });
+    </script>
+</body>
+</html>
